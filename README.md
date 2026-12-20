@@ -1,22 +1,20 @@
-### Device Tree for the Nothing Phone (3a) Lite [galaxian]
+### Device Tree for the Volla Phone Plinius Plus [ansuz]
 
-The Nothing Phone (3a) Lite (codenamed _"Galaxian"_) is a mid-range smartphone from Nothing released in late 2025.
+crDroid / LineageOS device tree for the Volla Phone Plinius Plus (codenamed _"ansuz"_), MediaTek MT6878.
 
-## Device specifications
+## Related repositories
 
-Basic   | Spec Sheet
--------:|:-------------------------
-CPU     | 4x ARM Cortex-A78 @ 2.50 GHz | 4x ARM Cortex-A55 @ 2.00 GHz
-Chipset | Mediatek Dimensity 7300 Pro
-GPU     | Mali-G615 MP2
-Memory  | 8 GB RAM
-Shipped Android Version | 15 (Currently tree based on NOS 4.1 v1508)
-Storage | 128 / 256 GB
-Battery | 5000 mAh
-Display | 1084 x 2392 pixels, 6.77 inches, 60/120 hz
-Local manifest | https://github.com/Andreyka445/local_manifest
+| Path | Contents |
+|---|---|
+| `device/volla/ansuz` | This device tree |
+| `device/volla/ansuz-kernel` | Prebuilt kernel, dtb/dtbo and kernel modules |
+| `vendor/volla/ansuz` | Proprietary blobs (run `./extract-files.py` against a VollaOS stock dump) |
 
-![Nothing Phone (3a) Lite](https://4pda.to/forum/dl/post/34278358/Nothing_%283a%29_Lite_%2804%29.jpg)
+## Credits
+
+- [Nothing-Phone-3a-Lite](https://github.com/Nothing-Phone-3a-Lite): this tree is based on their Nothing Phone (3a) Lite (Galaxian) device tree
+  ([device_nothing_Galaxian](https://github.com/Nothing-Phone-3a-Lite/device_nothing_Galaxian), lineage-24.0), plus `hardware/mediatek` and `device/mediatek/sepolicy_vndr`
+- [HelloVolla](https://github.com/HelloVolla): VollaOS 16 and 17 stock firmware, used as the source for configuration and blobs
 
 ```
 #
