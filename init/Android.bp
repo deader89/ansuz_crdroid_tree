@@ -10,6 +10,14 @@ prebuilt_etc {
     vendor_ramdisk_available: true,
 }
 
+prebuilt_root {
+    name: "fstab.mt6878.first_stage",
+    src: "fstab.mt6878",
+    filename: "fstab.mt6878",
+    vendor_ramdisk: true,
+    install_in_root: true,
+}
+
 prebuilt_etc {
     name: "fstab.zram",
     src: "fstab.zram",
@@ -47,6 +55,13 @@ prebuilt_etc {
 prebuilt_etc {
     name: "init.project.rc",
     src: "init.project.rc",
+    relative_install_path: "init/hw",
+    vendor: true,
+}
+
+prebuilt_etc {
+    name: "init.GS6.rc",
+    src: "init.GS6.rc",
     relative_install_path: "init/hw",
     vendor: true,
 }

@@ -1,10 +1,9 @@
 #
-# Copyright (C) The LineageOS Project
-#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/nothing/Galaxian
+DEVICE_PATH := device/volla/ansuz
 
 # Project ID Quota
 $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
@@ -59,16 +58,6 @@ PRODUCT_PACKAGES += \
 # Audio
 $(call soong_config_set_bool,android_hardware_audio,skip_speaker_layout_channel_mask_field,true)
 
-#Dolby
-$(call inherit-product, hardware/dolby/dolby.mk)
-
-# LunarisDolby
-PRODUCT_PACKAGES += \
-    LunarisDolby
-
-# Fenrir
-$(call soong_config_set_bool,fastbootd,bypass_lock_state,true)
-
 PRODUCT_PACKAGES += \
     android.hardware.audio.service \
     android.hardware.audio@7.1-impl \
@@ -86,14 +75,15 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.audio.low_latency.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.low_latency.xml \
-    $(LOCAL_PATH)/configs/permissions/android.hardware.audio.spatializer.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.audio.spatializer.xml \
     frameworks/native/data/etc/android.software.midi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.midi.xml
 
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(DEVICE_PATH)/configs/audio/,$(TARGET_COPY_OUT_VENDOR)/etc) \
-    frameworks/av/services/audiopolicy/config/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
     $(LOCAL_PATH)/configs/audio/bluetooth_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration.xml \
+    frameworks/av/services/audiopolicy/config/a2dp_in_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_in_audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/r_submix_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/r_submix_audio_policy_configuration.xml \
+    $(DEVICE_PATH)/configs/displayconfig/display_id_4627039422300187648.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4627039422300187648.xml \
+    $(DEVICE_PATH)/configs/gpio-keys.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/gpio-keys.kl
 
 PRODUCT_PACKAGES += \
     libaudiotrack_shim
@@ -120,8 +110,13 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.camera.raw.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.raw.xml
 
 PRODUCT_PACKAGES += \
-    android.frameworks.displayservice@1.0
+    MtkApuPermission
 
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/permissions/mediatek-apu-gid.xml:$(TARGET_COPY_OUT_SYSTEM)/etc/permissions/mediatek-apu-gid.xml
+
+PRODUCT_PACKAGES += \
+    android.frameworks.displayservice@1.0
 
 # Dalvik
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
@@ -140,9 +135,7 @@ PRODUCT_PACKAGES += \
 
 # Graphics
 PRODUCT_PACKAGES += \
-    android.hardware.memtrack-service.mediatek
-
-PRODUCT_PACKAGES += \
+    android.hardware.memtrack-service.mediatek \
     ANGLE
 
 PRODUCT_COPY_FILES += \
@@ -161,18 +154,18 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml
 
 # Health
+$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/devices/platform/charger/cmd_charge_disable)
+$(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
+$(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
+$(call soong_config_set,lineage_health,fast_charge_node,/sys/devices/platform/charger/user_fast_charge_enabled)
+$(call soong_config_set,lineage_health,fast_charge_value_none,0)
+$(call soong_config_set,lineage_health,fast_charge_value_fast_charge,1)
+
 PRODUCT_PACKAGES += \
     android.hardware.health-service.example \
-    android.hardware.health-service.example_recovery
-
-$(call soong_config_set,lineage_health,charging_control_charging_path,/proc/charger/usb_charger_en)
-
-PRODUCT_PACKAGES += \
+    android.hardware.health-service.example_recovery \
     vendor.lineage.health-service.default
-
-# HotwordEnrollement
-PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml
 
 # Init
 PRODUCT_PACKAGES += \
@@ -180,10 +173,12 @@ PRODUCT_PACKAGES += \
     fstab.zram \
     fstab.mt6878 \
     fstab.mt6878.vendor_ramdisk \
+    fstab.mt6878.first_stage \
     init.connectivity.rc \
     init.mt6878.rc \
     init.mt6878.usb.rc \
     init.project.rc \
+    init.GS6.rc \
     ueventd.mt6878.rc \
     init.recovery.mt6878.rc
 
@@ -194,10 +189,6 @@ PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
-# Keylayout
-PRODUCT_COPY_FILES += \
-    $(DEVICE_PATH)/configs/gpio-keys.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/gpio-keys.kl
-
 # Keystore
 PRODUCT_PACKAGES += \
     android.hardware.hardware_keystore_V3.xml
@@ -206,19 +197,8 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml \
     frameworks/native/data/etc/android.software.device_id_attestation.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.device_id_attestation.xml
 
-# Lights
-PRODUCT_PACKAGES += \
-    android.hardware.light-service.Galaga
-
 # Properties
 include hardware/mediatek/configs/properties/vendor_logtag.mk
-
-# NTF
-PRODUCT_PACKAGES += \
-    nt-fwk.Galaxian
-
-PRODUCT_BOOT_JARS += \
-    nt-fwk.Galaxian
 
 # Media
 PRODUCT_COPY_FILES += \
@@ -231,32 +211,27 @@ DEVICE_PACKAGE_OVERLAYS += \
     $(LOCAL_PATH)/overlay-lineage
 
 PRODUCT_PACKAGES += \
-    CarrierConfigResGalaxian \
-    FrameworkResOverlayGalaxian \
-    SettingsResOverlayGalaxian \
-    SystemUIOverlayGalaxian \
-    TelephonyResTargetGalaxian \
-    WifiOverlayGalaxian \
-    SettingsProviderOverlayGalaxian
-
-PRODUCT_PACKAGES += \
-    LineageApertureOverlayGalaxian \
-    LineageSDKResGalaxian
-
-PRODUCT_PACKAGES += \
+    CarrierConfigResAnsuz \
+    FrameworkResOverlayAnsuz \
+    SettingsResOverlayAnsuz \
+    SystemUIOverlayAnsuz \
+    TelephonyResTargetAnsuz \
+    WifiOverlayAnsuz \
+    SettingsProviderOverlayAnsuz \
+    LineageApertureOverlayAnsuz \
+    LineageSDKResAnsuz \
     NcmTetheringOverlay
 
 # Power
 PRODUCT_PACKAGES += \
-    android.hardware.power-service.pixel-libperfmgr
-
-PRODUCT_PACKAGES += \
-    init.mt6878.power.rc
-
-PRODUCT_PACKAGES += \
+    android.hardware.power-service.lineage-libperfmgr \
+    init.mt6878.power.rc \
     libmtkperf_client_vendor \
     libperfctl_vendor \
-    libpowerhalwrap_vendor
+    libpowerhalwrap_vendor \
+    vendor.mediatek.hardware.mtkpower-service.stub
+
+$(call soong_config_set_bool,libmtkperf_client,powerhalwrap_aidl,true)
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json \
@@ -274,25 +249,17 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/mediatek-ims-common.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/mediatek-ims-common.xml \
     $(LOCAL_PATH)/configs/permissions/mediatek-telecom-common.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/mediatek-telecom-common.xml \
     $(LOCAL_PATH)/configs/permissions/mediatek-telephony-base.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/mediatek-telephony-base.xml \
-    $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.telephony.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.telephony.xml
-
-PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.telephony.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.telephony.xml \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-com.mediatek.ims.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.ims.xml \
     frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml \
     frameworks/native/data/etc/android.hardware.telephony.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.ims.xml \
-    frameworks/native/data/etc/android.software.ipsec_tunnels.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.ipsec_tunnels.xml
-
-PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.software.ipsec_tunnels.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.ipsec_tunnels.xml \
     frameworks/native/data/etc/android.hardware.se.omapi.uicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.se.omapi.uicc.xml
 
-# Properties
-PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(DEVICE_PATH)/sku/,$(TARGET_COPY_OUT_ODM)/etc)
-
-# Security Patch
-BOOT_SECURITY_PATCH := 2026-04-05
+# Security Patch (matches Stock Volla OS 16 vendor)
+BOOT_SECURITY_PATCH := 2026-10-01
 INIT_BOOT_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
-VENDOR_SECURITY_PATCH := 2026-04-05
+VENDOR_SECURITY_PATCH := 2025-05-05
 
 PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.boot_security_patch=$(BOOT_SECURITY_PATCH)
@@ -301,8 +268,7 @@ PRODUCT_VENDOR_PROPERTIES += \
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.multihal \
     android.hardware.sensors@2.0-subhal-impl-1.0 \
-    sensors.dynamic_sensor_hal \
-    sensors.nothing
+    sensors.dynamic_sensor_hal
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf \
@@ -313,15 +279,6 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.sensor.proximity.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.proximity.xml \
     frameworks/native/data/etc/android.hardware.sensor.stepcounter.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.stepcounter.xml \
     frameworks/native/data/etc/android.hardware.sensor.stepdetector.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.sensor.stepdetector.xml
-
-TP_SYSFS_PATH := /sys/devices/platform/soc/11013000.spi3/spi_master/spi3/spi3.0
-
-$(call soong_config_set,nothing_sensors,tp_single_tap_path,$(TP_SYSFS_PATH)/fts_gesture_single_tap_pressed)
-$(call soong_config_set,nothing_sensors,tp_single_tap_enabled_path,$(TP_SYSFS_PATH)/fts_gesture_single_tap_enabled)
-$(call soong_config_set,nothing_sensors,tp_single_tap_coords_path,/proc/touchpanel/gesture_code)
-
-$(call soong_config_set,nothing_sensors,tp_udfps_path,$(TP_SYSFS_PATH)/fts_fod_pressed)
-$(call soong_config_set,nothing_sensors,tp_udfps_enabled_path,$(TP_SYSFS_PATH)/fts_fod_enabled)
 
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 34
@@ -335,20 +292,18 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/pixel/pixelstats \
     hardware/google/pixel/usb \
     hardware/google/pixel/power-libperfmgr \
-    hardware/google/pixel/thermal
+    hardware/lineage/interfaces/power-libperfmgr \
+    hardware/google/pixel/thermal \
+    hardware/mediatek/libion_mtk
 
 # Thermal
 PRODUCT_PACKAGES += \
-    android.hardware.thermal-service.pixel \
-    thermal_symlinks
+    android.hardware.thermal-service.mediatek
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
 
-# NFC
-PRODUCT_PACKAGES += \
-    android.hardware.nfc-service-tms
-
+# NFC (ST NFC HAL is shipped via Stock 16 vendor blobs)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
     frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
@@ -370,10 +325,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.software.verified_boot.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.verified_boot.xml
 
-# Vibrator
-PRODUCT_PACKAGES += \
-    android.hardware.vibrator.service.galaxian-richtap
-
 # Wifi
 $(call soong_config_set_bool,mediatek_wifi_hal,use_pre_u_qpr2_struct,true)
 
@@ -381,10 +332,7 @@ PRODUCT_PACKAGES += \
     android.hardware.wifi-service-lazy \
     hostapd \
     wpa_supplicant \
-    wlan_assistant
-
-
-PRODUCT_PACKAGES += \
+    wlan_assistant \
     libwifi-hal-wrapper
 
 PRODUCT_COPY_FILES += \
@@ -392,5 +340,20 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.passpoint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.passpoint.xml \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml
 
+# Bringup ADB public key (remove after bringup is complete)
+PRODUCT_COPY_FILES += \
+    $(DEVICE_PATH)/configs/adb_keys:$(TARGET_COPY_OUT_PRODUCT)/etc/security/adb_keys
+
+# ViPER4AndroidFX-RE
+$(call inherit-product, packages/apps/ViPER4AndroidFX/config.mk)
+
+# Stock Volla OS prebuilts (camera tuning DBs, Volla Boot Manager, ALS correction)
+# live in the vendor repo: vendor/volla/ansuz/extra
+$(call inherit-product-if-exists, vendor/volla/ansuz/extra/extra.mk)
+
+# Hdsoft Desk: enable freeform window management for projected desktop mode
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.software.freeform_window_management.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.freeform_window_management.xml
+
 # Inherit the proprietary files
-$(call inherit-product, vendor/nothing/Galaxian/Galaxian-vendor.mk)
+$(call inherit-product, vendor/volla/ansuz/ansuz-vendor.mk)

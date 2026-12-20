@@ -1,3 +1,26 @@
+<!--
+    Input:
+        device/mediatek/vendor/common/project_manifest/manifest_audio.xml
+        device/mediatek/vendor/common/project_manifest/manifest_dsds.xml
+        device/mediatek/vendor/common/project_manifest/manifest_radioconfig.xml
+        device/mediatek/vendor/common/project_manifest/manifest_bgservice_aidl.xml
+        device/mediatek/vendor/common/project_manifest/manifest_videotelephony.xml
+        device/mediatek/vendor/common/project_manifest/manifest_secure_element_dsds.xml
+        device/mediatek/vendor/common/project_manifest/manifest_trustonic.xml
+        device/mediatek/vendor/common/project_manifest/manifest_log.xml
+        device/mediatek/vendor/common/project_manifest/manifest_mdmonitor.xml
+        device/mediatek/vendor/common/project_manifest/manifest_aee.xml
+        device/mediatek/vendor/common/project_manifest/manifest_boot.xml
+        device/mediatek/vendor/common/project_manifest/manifest_pq.xml
+        device/mediatek/vendor/common/project_manifest/manifest_mmagent.xml
+        device/mediatek/common/project_manifest/manifest_dmc.xml
+        device/mediatek/common/project_manifest/manifest_apmonitor.xml
+        device/mediatek/vendor/common/project_manifest/manifest_nwk_opt.xml
+        device/mediatek/vendor/common/project_manifest/manifest_composer.xml
+        device/mediatek/vendor/common/project_manifest/manifest_atms.xml
+        device/mediatek/vendor/common/manifest_target_level.xml
+        device/mediatek/vendor/common/manifest.xml
+-->
 <manifest version="7.0" type="device" target-level="8">
     <hal format="hidl">
         <name>android.hardware.audio</name>
@@ -10,9 +33,9 @@
         <fqname>@7.0::IEffectsFactory/default</fqname>
     </hal>
     <hal format="hidl">
-        <name>android.hardware.soundtrigger</name>
+        <name>android.hardware.bluetooth</name>
         <transport>hwbinder</transport>
-        <fqname>@2.3::ISoundTriggerHw/default</fqname>
+        <fqname>@1.1::IBluetoothHci/default</fqname>
     </hal>
     <hal format="hidl">
         <name>android.hardware.graphics.mapper</name>
@@ -82,10 +105,42 @@
         <fqname>IRadioVoice/slot1</fqname>
         <fqname>IRadioVoice/slot2</fqname>
     </hal>
+    <hal format="hidl">
+        <name>android.hardware.renderscript</name>
+        <transport arch="32+64">passthrough</transport>
+        <fqname>@1.0::IDevice/default</fqname>
+    </hal>
     <hal format="aidl">
         <name>android.hardware.secure_element</name>
         <fqname>ISecureElement/SIM1</fqname>
         <fqname>ISecureElement/SIM2</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.mediatek.hardware.aee</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.1::IAee/AEE</fqname>
+        <fqname>@1.1::IAee/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.aee</name>
+        <fqname>IAee/AEE</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.apmonitor</name>
+        <fqname>IApmService/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.atci</name>
+        <fqname>IAtcid/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.audio</name>
+        <fqname>IMtkAudio/default</fqname>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.mediatek.hardware.bluetooth.audio</name>
+        <transport>hwbinder</transport>
+        <fqname>@2.2::IBluetoothAudioProvidersFactory/default</fqname>
     </hal>
     <hal format="aidl">
         <name>vendor.mediatek.hardware.camera.atms</name>
@@ -98,6 +153,22 @@
     <hal format="aidl">
         <name>vendor.mediatek.hardware.composer_ext</name>
         <fqname>IComposerExt/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.dmc</name>
+        <fqname>IDmcService/default</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.log</name>
+        <fqname>ILog/ATMWiFiHidlServer</fqname>
+        <fqname>ILog/ConnsysFWHidlServer</fqname>
+        <fqname>ILog/LoggerHidlServer</fqname>
+        <fqname>ILog/MobileLogHidlServer</fqname>
+        <fqname>ILog/ModemLogHidlServer</fqname>
+    </hal>
+    <hal format="aidl">
+        <name>vendor.mediatek.hardware.mdmonitor</name>
+        <fqname>IMDMonitorService/default</fqname>
     </hal>
     <hal format="aidl">
         <name>vendor.mediatek.hardware.mmagent</name>
@@ -155,6 +226,10 @@
         <fqname>INvram/default</fqname>
     </hal>
     <hal format="aidl">
+        <name>vendor.mediatek.hardware.nwk_opt_new</name>
+        <fqname>INwkOptNew/default</fqname>
+    </hal>
+    <hal format="aidl">
         <name>vendor.mediatek.hardware.pq_aidl</name>
         <version>7</version>
         <fqname>IPictureQuality_AIDL/default</fqname>
@@ -167,18 +242,6 @@
         <name>vendor.trustonic.tee</name>
         <transport>hwbinder</transport>
         <fqname>@1.1::ITee/default</fqname>
-    </hal>
-    <hal format="aidl">
-        <name>android.hardware.nfc</name>
-        <fqname>INfc/default</fqname>
-    </hal>
-    <hal format="aidl" optional="true">
-        <name>vendor.tms.tmsnfc_aidl</name>
-        <version>1</version>
-        <interface>
-            <name>ITmsNfc</name>
-            <instance>default</instance>
-        </interface>
     </hal>
     <hal format="hidl">
         <name>vendor.trustonic.tee.tui</name>

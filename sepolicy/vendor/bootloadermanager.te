@@ -1,0 +1,6 @@
+# Grant Volla Boot Manager (bootloadermanager daemon & system_app UI) access to
+# /dev/block/mmcblk0 (labeled bootdevice_block_device by MTK vendor policy).
+allow bootloadermanager bootdevice_block_device:blk_file { rw_file_perms ioctl };
+allow system_app bootdevice_block_device:blk_file { rw_file_perms ioctl };
+allowxperm bootloadermanager bootdevice_block_device:blk_file ioctl { BLKGETSIZE BLKGETSIZE64 BLKSSZGET BLKPBSZGET HDIO_GETGEO };
+allowxperm system_app bootdevice_block_device:blk_file ioctl { BLKGETSIZE BLKGETSIZE64 BLKSSZGET BLKPBSZGET HDIO_GETGEO };

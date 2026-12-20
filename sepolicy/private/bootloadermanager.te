@@ -1,0 +1,53 @@
+init_daemon_domain(bootloadermanager)
+binder_use(bootloadermanager)
+binder_service(bootloadermanager)
+
+add_service(bootloadermanager, bootloadermanager_service)
+binder_call(system_app, bootloadermanager)
+binder_call(bootloadermanager, system_app)
+allow system_app bootloadermanager_service:service_manager find;
+
+# ABM mount & partition management (Android 17 neverallow-compliant; mounts are executed by init via abm.rc)
+allow bootloadermanager self:capability { chown sys_admin };
+allow bootloadermanager abm_file:dir { create_dir_perms mounton };
+allow bootloadermanager abm_file:file { create_file_perms mounton };
+allow bootloadermanager abm_file:lnk_file create_file_perms;
+
+allow init abm_file:dir mounton;
+
+allow system_app abm_file:dir create_dir_perms;
+allow system_app abm_file:file create_file_perms;
+allow system_app abm_file:lnk_file create_file_perms;
+
+allow bootloadermanager block_device:dir search;
+allow bootloadermanager dm_device:blk_file { read getattr setattr };
+allow bootloadermanager proc_cmdline:file r_file_perms;
+allow bootloadermanager proc_filesystems:file r_file_perms;
+allow bootloadermanager proc_misc:file rw_file_perms;
+allow bootloadermanager sysfs_dt_firmware_android:dir search;
+allow bootloadermanager sysfs_dt_firmware_android:file r_file_perms;
+allow bootloadermanager bootloadermanager_exec:file rx_file_perms;
+allow bootloadermanager metadata_file:dir rw_dir_perms;
+allow bootloadermanager metadata_file:file create_file_perms;
+allow bootloadermanager gsi_metadata_file:dir search;
+allow bootloadermanager cache_file:lnk_file read;
+allow bootloadermanager cache_file:dir search;
+allow bootloadermanager cache_recovery_file:dir { write add_name search };
+allow bootloadermanager cache_recovery_file:file { write create open };
+allow bootloadermanager labeledfs:filesystem unmount;
+allow bootloadermanager kernel:process setsched;
+
+# SD card ABM partition & sys.volla.* property triggers (init mounts via abm.rc)
+set_prop(bootloadermanager, exported_system_prop)
+set_prop(system_app, exported_system_prop)
+allow bootloadermanager abm_block_device:blk_file rw_file_perms;
+allow bootloadermanager sysfs_devices_block:dir r_dir_perms;
+allow bootloadermanager sysfs_devices_block:file r_file_perms;
+allow system_app sysfs_fs_ext4_features:dir search;
+allow system_app sysfs_fs_ext4_features:file read;
+allow bootloadermanager toolbox_exec:file rx_file_perms;
+allow bootloadermanager unlabeled:dir rw_dir_perms;
+allow bootloadermanager unlabeled:file rw_file_perms;
+allow system_app unlabeled:dir r_dir_perms;
+allow system_app unlabeled:file rw_file_perms;
+

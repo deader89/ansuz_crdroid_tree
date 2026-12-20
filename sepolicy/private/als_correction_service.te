@@ -1,0 +1,12 @@
+init_daemon_domain(als_correction_service)
+binder_use(als_correction_service)
+binder_call(als_correction_service, surfaceflinger)
+binder_call(surfaceflinger, als_correction_service)
+
+hal_client_domain(als_correction_service, hal_graphics_allocator)
+allow als_correction_service surfaceflinger_service:service_manager find;
+allow als_correction_service surfaceflinger:fd use;
+allow als_correction_service hal_graphics_mapper_hwservice:hwservice_manager find;
+
+allow als_correction_service sysfs_pix_manager:dir r_dir_perms;
+allow als_correction_service sysfs_pix_manager:file rw_file_perms;

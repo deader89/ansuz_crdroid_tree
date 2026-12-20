@@ -16,7 +16,15 @@ bluetooth.profile.pan.panu.enabled=true
 bluetooth.profile.pbap.server.enabled=true
 bluetooth.profile.sap.server.enabled=true
 
+# Camera
+vendor.camera.aux.packagelist=com.mediatek.camera,org.lineageos.aperture
+ro.camerax.extensions.enabled=true
+
 # RKPD
 remote_provisioning.hostname=remoteprovisioning.googleapis.com
 remote_provisioning.tee.rkp_only=1
 remote_provisioning.strongbox.rkp_only=1
+
+# Hdsoft Desk
+persist.hdsoft.desk.wifi_enabled=true
+persist.wm.debug.desktop_mode_density=240

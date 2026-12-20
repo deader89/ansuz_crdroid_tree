@@ -26,9 +26,11 @@
         <MediaCodec name="c2.mtk.adpcm-ms.decoder" type="audio/x-adpcm-ms">
             <Limit name="channel-count" max="8" />
         </MediaCodec>
+        <!-- Crashes android.componentStore.mtk / media.swcodec during MediaCodecListGenerator
         <MediaCodec name="c2.mtk.adpcm-dvi-ima.decoder" type="audio/x-adpcm-dvi-ima">
             <Limit name="channel-count" max="8" />
         </MediaCodec>
+        -->
         <MediaCodec name="c2.mtk.alac.decoder" type="audio/alac">
             <Limit name="channel-count" max="8" />
         </MediaCodec>

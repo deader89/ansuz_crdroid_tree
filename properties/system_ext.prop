@@ -1,29 +1,28 @@
 # Audio
 ro.audio.silent=0
-ro.audio.flinger_standbytime_ms=1000
 ro.audio.usb.period_us=16000
 
 # Camera
 ro.camera.sound.forced=0
-
-# Display
-sys.brightness.disable_gamma_conversion=true
+camera.disable_zsl_mode=1
 
 # Radio
-persist.radio.nt.modem.svn=15
 persist.vendor.mtk.vilte.enable=1
 persist.vendor.mtk_rcs_single_reg_support=1
 persist.vendor.mtk_rtt_support=1
 persist.vendor.pco5.radio.ctrl=0
+ro.vendor.mtk_gwsd_support=1
+ro.vendor.mtk_telephony_add_on_policy=0
+ro.vendor.vodata_support=1
 
 # Media
 media.stagefright.thumbnail.prefer_hw_codecs=true
 
-# NTF
-ro.build.nothing.feature.base=0xe24800001004458438124a040106b4247b97ffL
-ro.build.nothing.feature.diff.product.GalagaEEA=0x8000000000000000000000L
-ro.build.nothing.feature.diff.product.GalagaJPN=0x120000000000000000000000L
-ro.build.nothing.feature.diff.product.GalagaIND=0x10000000000000000000000L
+# Runtime
+dalvik.vm.usap_pool_enabled=true
 
 # Wifi
 wifi.tethering.interface=ap0
+
+# Bringup ADB (disable after bringup is complete)
+persist.sys.usb.config=adb

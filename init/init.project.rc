@@ -3,16 +3,6 @@
 on init
     setprop ro.boot.hardware.revision ${ro.boot.rsc}
 
-#NT_EDIT BEE-62 for smartpa cali begin
-on fs
-    mkdir /mnt/vendor/persist/factory 0771 root root
-    mkdir /mnt/vendor/persist/factory/audio 0771 root root
-    chown media audio /mnt/vendor/persist/factory/audio
-on post-fs-data
-    chmod 0664 /sys/bus/i2c/drivers/aw882xx_smartpa/6-0034/re_show
-    chown media audio /sys/bus/i2c/drivers/aw882xx_smartpa/6-0034/re_show
-#NT_EDIT BEE-62 for smartpa cali end
-
 #NT_EDIT BEE-447 for vibrator cali begin
 on fs
     chmod 0771 /mnt/vendor/persist/haptic
@@ -44,47 +34,6 @@ on post-fs-data
 
     chmod 0660 /dev/BU64745GWZAF
     chown system camera /dev/BU64745GWZAF
-
-#dual calibration
-    mkdir /data/vendor/camera 0775 camera camera
-    chmod 0444 /mnt/vendor/persist/camera/dualcam_cali.bin
-    copy /mnt/vendor/persist/camera/dualcam_cali.bin /data/vendor/camera/bokeh_caldata_uw_persist.bin
-    chmod 0444 /data/vendor/camera/bokeh_caldata_uw_persist.bin
-    chown cameraserver audio /data/vendor/camera/bokeh_caldata_uw_persist.bin
-    chmod 0777 /vendor/etc/camera
-    copy /vendor/etc/camera/bokeh_caldata_uw_golden.bin /data/vendor/camera/bokeh_caldata_uw_golden.bin
-    chmod 0444 /data/vendor/camera/bokeh_caldata_uw_golden.bin
-    chown cameraserver audio /data/vendor/camera/bokeh_caldata_uw_golden.bin
-    copy /vendor/etc/camera/algo_policy.bin /data/vendor/camera/algo_policy.bin
-    chmod 0777 /data/vendor/camera/algo_policy.bin
-    chown cameraserver cameraserver /data/vendor/camera/algo_policy.bin
-    copy /vendor/etc/camera/binary_cache /data/vendor/camera/binary_cache
-    chmod 0777 /data/vendor/camera/binary_cache
-    chown cameraserver cameraserver /data/vendor/camera/binary_cache
-
-#galaga calibration
-    copy /mnt/vendor/persist/camera/dualcam_cali.bin /data/vendor/camera/galaga_caldata_uw_w_persist.bin
-    chmod 0444 /data/vendor/camera/galaga_caldata_uw_w_persist.bin
-    chown cameraserver audio /data/vendor/camera/galaga_caldata_uw_w_persist.bin
-
-    chmod 0444 /mnt/vendor/persist/camera/dualcam_cali_16_8.bin
-    copy /mnt/vendor/persist/camera/dualcam_cali_16_8.bin /data/vendor/camera/galaga_caldata_t_w_persist.bin
-    chmod 0444 /data/vendor/camera/galaga_caldata_t_w_persist.bin
-    chown cameraserver audio /data/vendor/camera/galaga_caldata_t_w_persist.bin
-
-    copy /vendor/etc/camera/dualcam_cali_golden_W_UW_1.bin /data/vendor/camera/galaga_dualcam_cali_golden_W_UW_1.bin
-    chmod 0444 /data/vendor/camera/galaga_dualcam_cali_golden_W_UW_1.bin
-    chown cameraserver audio /data/vendor/camera/galaga_dualcam_cali_golden_W_UW_1.bin
-
-    copy /vendor/etc/camera/dualcam_cali_golden_T_W_1.bin /data/vendor/camera/galaga_dualcam_cali_golden_T_W_1.bin
-    chmod 0444 /data/vendor/camera/galaga_dualcam_cali_golden_T_W_1.bin
-    chown cameraserver audio /data/vendor/camera/galaga_dualcam_cali_golden_T_W_1.bin
-
-    mkdir /data/vendor/camera/anc 0775 camera camera
-
-
-#liqun Add permissions for exifinfo 2024/02/27. #AERO-210
-    chmod 0777 /data/vendor/camera
 
 #SMB
     chown system system /proc/smb/ScreenComm

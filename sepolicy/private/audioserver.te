@@ -1,0 +1,2 @@
+# ViPER4AndroidFX-RE
+allow audioserver unlabeled:file { read write open getattr };

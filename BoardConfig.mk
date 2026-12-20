@@ -1,18 +1,16 @@
 #
-# Copyright (C) The LineageOS Project
-#
+# SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/nothing/Galaxian
+DEVICE_PATH := device/volla/ansuz
 KERNEL_PATH := $(DEVICE_PATH)-kernel
 
-# A/B
+# A/B (matches Stock Volla OS 16 & HelloVolla device_volla_vssi; no odm partition)
 AB_OTA_PARTITIONS := \
     boot \
     dtbo \
     init_boot \
-    odm \
     odm_dlkm \
     product \
     system \
@@ -32,16 +30,16 @@ TARGET_CPU_ABI := arm64-v8a
 TARGET_CPU_VARIANT := cortex-a76
 
 # Bootloader
-TARGET_BOOTLOADER_BOARD_NAME := Galaxian
+TARGET_BOOTLOADER_BOARD_NAME := ansuz
 TARGET_NO_BOOTLOADER := true
 
 # Display
-TARGET_SCREEN_DENSITY := 420
+TARGET_SCREEN_DENSITY := 480
 
 # Graphics
 TARGET_USES_VULKAN := true
 
-# Kernel
+# Kernel (Header v4, GKI, Multiboot/ABM-compatible offsets matching Stock 16)
 BOARD_KERNEL_BASE := 0x3fff8000
 BOARD_KERNEL_OFFSET := 0x00008000
 BOARD_KERNEL_PAGESIZE := 4096
@@ -68,15 +66,11 @@ BOARD_USES_GENERIC_KERNEL_IMAGE := true
 BOARD_KERNEL_IMAGE_NAME := Image.lz4
 BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PATH)/dtbo.img
 
-# Kernel (cmdline)
+# Kernel (cmdline matching Stock 16 vendor_boot.img)
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
-BOARD_KERNEL_CMDLINE += log_buf_len=1M
-BOARD_KERNEL_CMDLINE += sysctl.kernel.sched_pelt_multiplier=4
-BOARD_KERNEL_CMDLINE += androidboot.console=0
-BOARD_KERNEL_CMDLINE += kasan=off
-BOARD_KERNEL_CMDLINE += rcupdate.rcu_expedited=1 rcu_nocbs=all rcutree.enable_rcu_lazy
+BOARD_KERNEL_CMDLINE += androidboot.serialconsole=0
 
-# Kernel (prebuilt)
+# Kernel (staged from Kleaf sourcebuild in /home/work/ansuz-kernel-src)
 TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/$(BOARD_KERNEL_IMAGE_NAME)
 TARGET_PREBUILT_KERNEL_HEADERS := $(KERNEL_PATH)/kernel-uapi-headers.tar.gz
 BOARD_PREBUILT_DTBIMAGE_DIR := $(KERNEL_PATH)/dtb
@@ -93,17 +87,11 @@ BOARD_VENDOR_KERNEL_MODULE_DIR := $(KERNEL_PATH)/vendor
 
 BOARD_SYSTEM_KERNEL_MODULES := $(addprefix $(BOARD_SYSTEM_KERNEL_MODULE_DIR)/,$(BOARD_SYSTEM_KERNEL_MODULES_LOAD))
 BOARD_VENDOR_KERNEL_MODULES := $(addprefix $(BOARD_VENDOR_KERNEL_MODULE_DIR)/,$(BOARD_VENDOR_KERNEL_MODULES_LOAD))
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(addprefix $(BOARD_VENDOR_KERNEL_MODULE_DIR)/,$(ALL_VENDOR_RAMDISK_MODULES))
-
 BOARD_VENDOR_KERNEL_MODULES += \
-    $(KERNEL_PATH)/vendor/cmdq-test.ko \
-    $(KERNEL_PATH)/vendor/emi-fake-eng.ko \
-    $(KERNEL_PATH)/vendor/eph861.ko \
-    $(KERNEL_PATH)/vendor/fmradio_drv_connac2x.ko \
-    $(KERNEL_PATH)/vendor/ft3683g.ko \
     $(KERNEL_PATH)/vendor/gps_pwr.ko \
     $(KERNEL_PATH)/vendor/gps_scp.ko \
     $(KERNEL_PATH)/vendor/tui-common.ko
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(addprefix $(BOARD_VENDOR_KERNEL_MODULE_DIR)/,$(ALL_VENDOR_RAMDISK_MODULES))
 
 # Partitions
 BOARD_FLASH_BLOCK_SIZE := 4096
@@ -119,11 +107,10 @@ BOARD_SYSTEM_EXTIMAGE_PARTITION_RESERVED_SIZE := 268435456
 endif
 
 BOARD_SUPER_PARTITION_SIZE := 9663676416
-BOARD_SUPER_PARTITION_GROUPS := nothing_dynamic_partitions
-BOARD_NOTHING_DYNAMIC_PARTITIONS_PARTITION_LIST := odm odm_dlkm product system system_dlkm system_ext vendor vendor_dlkm
-BOARD_NOTHING_DYNAMIC_PARTITIONS_SIZE := 9659482112
+BOARD_SUPER_PARTITION_GROUPS := volla_dynamic_partitions
+BOARD_VOLLA_DYNAMIC_PARTITIONS_PARTITION_LIST := odm_dlkm product system system_dlkm system_ext vendor vendor_dlkm
+BOARD_VOLLA_DYNAMIC_PARTITIONS_SIZE := 9659482112
 
-BOARD_ODMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_ODM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := $(PRODUCT_SYSTEM_PARTITIONS_FILE_SYSTEM_TYPE)
 BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
@@ -134,7 +121,6 @@ BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := erofs
 
 PRODUCT_FS_COMPRESSION := 1
 
-TARGET_COPY_OUT_ODM := odm
 TARGET_COPY_OUT_ODM_DLKM := odm_dlkm
 TARGET_COPY_OUT_PRODUCT := product
 TARGET_COPY_OUT_SYSTEM_DLKM := system_dlkm
@@ -145,7 +131,6 @@ TARGET_COPY_OUT_VENDOR_DLKM := vendor_dlkm
 BOARD_USES_METADATA_PARTITION := true
 
 # Properties
-TARGET_ODM_PROP += $(DEVICE_PATH)/properties//odm.prop
 TARGET_PRODUCT_PROP += $(DEVICE_PATH)/properties/product.prop
 TARGET_SYSTEM_EXT_PROP += $(DEVICE_PATH)/properties/system_ext.prop
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/properties/vendor.prop
@@ -166,13 +151,19 @@ TARGET_USERIMAGES_USE_F2FS := true
 
 # SELinux
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/public
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 include device/mediatek/sepolicy_vndr/SEPolicy.mk
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor-post
+
+# Volla Boot Manager: Stock Volla OS 16 grants system_app raw SD-card block access
+# and sgdisk/e2fs exec so org.andbootmgr.app can detect and partition SD cards.
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vbm-debug
+SELINUX_IGNORE_NEVERALLOWS := true
 
 # Verified boot
 BOARD_AVB_ENABLE := true
 ifneq ($(TARGET_AVB_DISABLE_DM_VERITY), false)
-# Disable dm-verity (HASHTREE_DISABLED) to keep partitions flashable (e.g. GApps),
-# while keeping signature verification so RKP/attestation stays alive.
 BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 1
 endif
 
@@ -192,13 +183,12 @@ BOARD_AVB_BOOT_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_BOOT_ROLLBACK_INDEX := 0
 BOARD_AVB_BOOT_ROLLBACK_INDEX_LOCATION := 3
 
-BOARD_AVB_VBMETA_VENDOR := odm odm_dlkm vendor vendor_dlkm
+BOARD_AVB_VBMETA_VENDOR := odm_dlkm vendor vendor_dlkm
 BOARD_AVB_VBMETA_VENDOR_KEY_PATH := external/avb/test/data/testkey_rsa2048.pem
 BOARD_AVB_VBMETA_VENDOR_ALGORITHM := SHA256_RSA2048
 BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX := 0
 BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX_LOCATION := 4
 
-BOARD_AVB_ODM_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 BOARD_AVB_ODM_DLKM_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 BOARD_AVB_PRODUCT_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 BOARD_AVB_SYSTEM_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
@@ -235,4 +225,4 @@ WIFI_FEATURE_HOSTAPD_11AX := true
 WIFI_FEATURE_SUPPLICANT_11AX := true
 
 # Inherit the proprietary files
-include vendor/nothing/Galaxian/BoardConfigVendor.mk
+include vendor/volla/ansuz/BoardConfigVendor.mk

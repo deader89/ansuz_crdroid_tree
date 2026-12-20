@@ -47,7 +47,8 @@
         "700000",
         "600000",
         "500000",
-        "450000"
+        "450000",
+        "0"
       ],
       "ResetOnInit": true
     },
@@ -108,7 +109,8 @@
         "700000",
         "600000",
         "500000",
-        "400000"
+        "400000",
+        "0"
       ],
       "ResetOnInit": true
     },
@@ -166,7 +168,8 @@
         "3094000000",
         "2054000000",
         "1534000000",
-        "754000000"
+        "754000000",
+        "0"
       ],
       "ResetOnInit": true
     },
@@ -191,6 +194,12 @@
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
+    },
+    {
+      "Name": "PowerHALAudioState",
+      "Path": "vendor.powerhal.audio",
+      "Values": ["AUDIO_STREAMING_LOW_LATENCY", ""],
+      "Type": "Property"
     },
     {
       "Name": "PowerHALRenderingState",
@@ -315,6 +324,24 @@
       "PowerHint": "GAME",
       "Type": "EndHint",
       "Value": "INTERACTION"
+    },
+    {
+      "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
+      "Node": "PowerHALAudioState",
+      "Duration": 0,
+      "Value": "AUDIO_STREAMING_LOW_LATENCY"
+    },
+    {
+      "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
+      "Node": "CPULittleClusterMinFreq",
+      "Duration": 0,
+      "Value": "1000000"
+    },
+    {
+      "PowerHint": "AUDIO_STREAMING_LOW_LATENCY",
+      "Node": "CPUBigClusterMinFreq",
+      "Duration": 0,
+      "Value": "1000000"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",

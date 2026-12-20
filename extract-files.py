@@ -18,8 +18,10 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'device/nothing/Galaxian',
+    'device/volla/ansuz',
     'hardware/mediatek',
+    'hardware/mediatek/libion_mtk',
+    'hardware/mediatek/libmtkperf_client'
 ]
 
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
@@ -37,14 +39,10 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/etc/init/android.hardware.neuralnetworks-shim-service-mtk.rc'
     ): blob_fixup()
         .regex_replace('start', 'enable'),
-    'system_ext/priv-app/ImsService/ImsService.apk': blob_fixup()
-        .apktool_patch('ims-patches'),
     'system_ext/lib64/libimsma.so': blob_fixup()
         .replace_needed('libsink.so', 'libsink-mtk.so'),
     'system_ext/lib64/libsink-mtk.so': blob_fixup()
         .add_needed('libaudiotrack_shim.so'),
-    'vendor/bin/hw/mt6878/camerahalserver': blob_fixup()
-        .add_needed('libcamera_metadata_ntshim.so'),
     'vendor/etc/wifi/p2p_supplicant_overlay.conf': blob_fixup()
         .add_line_if_missing('p2p_go_vht=1'),
     'vendor/etc/wifi/wpa_supplicant.conf': blob_fixup()
@@ -131,15 +129,22 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libformatter.so', 'libformatter-v33.so'),
     'system_ext/lib64/libsink-mtk.so': blob_fixup()
         .add_needed('libaudioclient_shim.so'),
+    'system_ext/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so' : blob_fixup()
+        .replace_needed('android.hardware.graphics.common-V6-ndk.so','android.hardware.graphics.common-V7-ndk.so'),
+    'vendor/bin/hw/vendor.pri.hardware.biometrics.fingerprint-service-v3': blob_fixup()
+        .replace_needed('android.hardware.biometrics.fingerprint-V3-ndk.so', 'android.hardware.biometrics.fingerprint-V4-ndk.so')
+        .replace_needed('android.hardware.biometrics.common-V3-ndk.so', 'android.hardware.biometrics.common-V4-ndk.so'),
+    'vendor/lib64/hw/fingerprint.default.so': blob_fixup()
+        .fix_soname(),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
-    'Galaxian',
-    'nothing',
+    'ansuz',
+    'volla',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
-    add_firmware_proprietary_file=True,
+    add_firmware_proprietary_file=False,
 )
 
 if __name__ == '__main__':

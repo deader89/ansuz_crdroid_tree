@@ -6,6 +6,7 @@ import /vendor/etc/init/hw/init.mt6878.usb.rc
 import /vendor/etc/init/hw/init.project.rc
 import /vendor/etc/init/hw/init.mtkgki.rc
 import /vendor/etc/init/hw/init.sensor_2_0.rc
+import /vendor/etc/init/hw/init.GS6.rc
 
 on early-init
     write /proc/bootprof "INIT:early-init"
@@ -352,6 +353,10 @@ on post-fs-data
     #Fingerprint
     chown system system /dev/goodix_fp
     chmod 0660 /dev/goodix_fp
+    mkdir /data/vendor/goodix 0770 system system
+    mkdir /mnt/vendor/persist/goodix 0770 system system
+    chown root system /sys/devices/platform/common_node/hbmstate
+    chmod 0664 /sys/devices/platform/common_node/hbmstate
 
     chmod 0660 /sys/panel_feature/ui_status
     chown system system /sys/panel_feature/ui_status

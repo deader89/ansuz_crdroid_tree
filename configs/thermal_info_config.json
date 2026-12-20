@@ -224,6 +224,8 @@
             ],
             "VrThreshold": "50.0",
             "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 15000,
             "Monitor": true
         },
         {
@@ -240,6 +242,8 @@
             ],
             "VrThreshold": "50.0",
             "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 15000,
             "Monitor": true
         },
         {
@@ -256,6 +260,8 @@
             ],
             "VrThreshold": "50.0",
             "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 15000,
             "Monitor": true
         },
         {
@@ -272,6 +278,8 @@
             ],
             "VrThreshold": "50.0",
             "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 15000,
             "Monitor": true
         },
         {
@@ -288,6 +296,8 @@
             ],
             "VrThreshold": "50.0",
             "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 15000,
             "Monitor": true
         },
         {
@@ -304,22 +314,8 @@
             ],
             "VrThreshold": "50.0",
             "Multiplier": 0.001,
-            "Monitor": true
-        },
-        {
-            "Name": "vtskin6",
-            "Type": "SKIN",
-            "HotThreshold": [
-                "NaN",
-                39.0,
-                43.0,
-                44.0,
-                50.0,
-                54.0,
-                63.0
-            ],
-            "VrThreshold": "50.0",
-            "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 15000,
             "Monitor": true
         },
         {
@@ -336,6 +332,8 @@
             ],
             "VrThreshold": "50.0",
             "Multiplier": 0.001,
+            "PollingDelay": 5000,
+            "PassiveDelay": 15000,
             "Monitor": true
         },
         {
@@ -444,26 +442,5 @@
             "Multiplier": 0.001
         }
     ],
-    "CoolingDevices": [
-        {
-            "Name": "devfreq-13000000.mali",
-            "Type": "GPU"
-        },
-        {
-            "Name": "charger-cooler",
-       	    "Type": "BATTERY"
-        },
-        {
-            "Name": "lcd-backlight",
-       	    "Type": "COMPONENT"
-        },
-        {
-            "Name": "wifi-cooler",
-            "Type": "COMPONENT"
-        },
-        {
-            "Name": "flashlight_cooler",
-            "Type": "COMPONENT"
-        }
-    ]
+    "CoolingDevices": []
 }

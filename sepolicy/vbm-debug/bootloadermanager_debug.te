@@ -1,0 +1,34 @@
+# Volla Boot Manager (org.andbootmgr.app, runs as system_app) - rules taken
+# from Stock Volla OS 16 system_ext_sepolicy.cil. The app inspects and
+# partitions the SD card itself (stat/sgdisk/mke2fs on /dev/block/mmcblk*).
+# NOTE: violates AOSP neverallows -> only built on non-user variants.
+
+# SD card partitions + block devices (mmcblk0 bootdevice_block_device is granted in vendor sepolicy)
+allow system_app abm_block_device:blk_file { rw_file_perms ioctl };
+allow system_app block_device:blk_file { rw_file_perms ioctl };
+allowxperm system_app abm_block_device:blk_file ioctl { BLKGETSIZE BLKGETSIZE64 BLKSSZGET BLKPBSZGET HDIO_GETGEO };
+allowxperm system_app block_device:blk_file ioctl { BLKGETSIZE BLKGETSIZE64 BLKSSZGET BLKPBSZGET HDIO_GETGEO };
+allow system_app block_device:dir r_dir_perms;
+allow system_app dm_device:blk_file { rw_file_perms ioctl setattr };
+allow system_app sysfs_devices_block:dir r_dir_perms;
+allow system_app sysfs_devices_block:file r_file_perms;
+
+# Partitioning / formatting tools
+allow system_app sgdisk_exec:file rx_file_perms;
+allow system_app e2fs_exec:file rx_file_perms;
+
+# /data/abm handling
+allow system_app system_data_root_file:dir { rw_dir_perms create };
+allow system_app system_data_root_file:file { write create open };
+
+# Daemon: full Stock 16 rule set
+allow bootloadermanager self:capability { dac_override dac_read_search sys_rawio mknod };
+allow bootloadermanager block_device:blk_file { rw_file_perms ioctl };
+allow bootloadermanager system_app_data_file:dir search;
+allow bootloadermanager system_app_data_file:file { rx_file_perms execute_no_trans };
+allow bootloadermanager labeledfs:filesystem mount;
+allow bootloadermanager system_data_file:dir mounton;
+allow bootloadermanager unlabeled:dir create_dir_perms;
+allow bootloadermanager unlabeled:file create_file_perms;
+allow bootloadermanager device:dir { rw_dir_perms create };
+allow bootloadermanager device:blk_file { create getattr setattr unlink };

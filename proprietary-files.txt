@@ -27,7 +27,6 @@ vendor/lib64/libaurisysdemo.so
 vendor/lib64/libbessound_hd_mtk_vendor.so
 vendor/lib64/libblisrc32_vendor.so
 vendor/lib64/libcvsd_mtk.so
-vendor/lib64/libgoodixsmartpaparser.so
 vendor/lib64/libmsbc_mtk.so
 vendor/lib64/libmtklimiter_vendor.so
 vendor/lib64/libmtkshifter_vendor.so
@@ -182,13 +181,8 @@ vendor/etc/audio_param/Volume_AudioParam.xml
 vendor/etc/audio_param/Volume_ParamUnitDesc.xml
 
 # Audio (SmartPA Parameters)
-vendor/etc/smartpa_param/tfa98xx_device.bin
-vendor/etc/smartpa_param/tfa98xx_music.bin
-vendor/etc/smartpa_param/tfa98xx_ringtone.bin
-vendor/etc/smartpa_param/tfa98xx_voice.bin
 
 # Audio firmware
-vendor/firmware/tfa98xx.cnt
 
 # Bluetooth (Driver)
 vendor/etc/init/init.bt_drv.rc
@@ -213,28 +207,6 @@ vendor/etc/vintf/manifest/manifest_isphal.xml
 vendor/lib64/hw/vendor.mediatek.hardware.camera.atms_aidl@1.0-impl.so
 vendor/lib64/hw/vendor.mediatek.hardware.camera.bgservice_aidl@1.0-impl.so
 vendor/lib64/hw/vendor.mediatek.hardware.camera.isphal_aidl@1.0-impl.so
-vendor/lib64/mt6878/gc02m1_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/gc02m1_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/gc02m1_mipi_raw_tuning.so;SYMLINK=vendor/lib64/gc02m1_mipi_raw_tuning.so
-vendor/lib64/mt6878/gc08a8_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/gc08a8_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/gc08a8_mipi_raw_tuning.so;SYMLINK=vendor/lib64/gc08a8_mipi_raw_tuning.so
-vendor/lib64/mt6878/gc08a8syx_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/gc08a8syx_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/gc08a8syx_mipi_raw_tuning.so;SYMLINK=vendor/lib64/gc08a8syx_mipi_raw_tuning.so
-vendor/lib64/mt6878/gc08a8xl_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/gc08a8xl_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/gc08a8xl_mipi_raw_tuning.so;SYMLINK=vendor/lib64/gc08a8xl_mipi_raw_tuning.so
-vendor/lib64/mt6878/gc16b3c2_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/gc16b3c2_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/gc16b3c2_mipi_raw_tuning.so;SYMLINK=vendor/lib64/gc16b3c2_mipi_raw_tuning.so
-vendor/lib64/mt6878/gc16b3c_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/gc16b3c_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/gc16b3c_mipi_raw_tuning.so;SYMLINK=vendor/lib64/gc16b3c_mipi_raw_tuning.so
-vendor/lib64/mt6878/gc16b3cofilm_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/gc16b3cofilm_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/gc16b3cofilm_mipi_raw_tuning.so;SYMLINK=vendor/lib64/gc16b3cofilm_mipi_raw_tuning.so
-vendor/lib64/mt6878/gc16b3ctxd_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/gc16b3ctxd_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/gc16b3ctxd_mipi_raw_tuning.so;SYMLINK=vendor/lib64/gc16b3ctxd_mipi_raw_tuning.so
-vendor/lib64/mt6878/gc16b3cxl_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/gc16b3cxl_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/gc16b3cxl_mipi_raw_tuning.so;SYMLINK=vendor/lib64/gc16b3cxl_mipi_raw_tuning.so
-vendor/lib64/mt6878/imx882_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/imx882_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/imx882_mipi_raw_tuning.so;SYMLINK=vendor/lib64/imx882_mipi_raw_tuning.so
-vendor/lib64/mt6878/imx882txd_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/imx882txd_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/imx882txd_mipi_raw_tuning.so;SYMLINK=vendor/lib64/imx882txd_mipi_raw_tuning.so
 vendor/lib64/mt6878/lib3a.ae.so;SYMLINK=vendor/lib64/lib3a.ae.so
 vendor/lib64/mt6878/lib3a.ae.stat.so;SYMLINK=vendor/lib64/lib3a.ae.stat.so
 vendor/lib64/mt6878/lib3a.af.assist.models1d.so;SYMLINK=vendor/lib64/lib3a.af.assist.models1d.so
@@ -340,7 +312,6 @@ vendor/lib64/mt6878/libcam.utils.sensorprovider.so;SYMLINK=vendor/lib64/libcam.u
 vendor/lib64/mt6878/libcam.vhdr.so;SYMLINK=vendor/lib64/libcam.vhdr.so
 vendor/lib64/mt6878/libcam_ipc_hal3a_client.so;SYMLINK=vendor/lib64/libcam_ipc_hal3a_client.so
 vendor/lib64/mt6878/libcam_ipc_nvbuf_client.so;SYMLINK=vendor/lib64/libcam_ipc_nvbuf_client.so
-vendor/lib64/mt6878/libcam_nothing.so;SYMLINK=vendor/lib64/libcam_nothing.so
 vendor/lib64/mt6878/libcamalgo.BSSwrapper.so;SYMLINK=vendor/lib64/libcamalgo.BSSwrapper.so
 vendor/lib64/mt6878/libcamalgo.InlineCompGyro.so;SYMLINK=vendor/lib64/libcamalgo.InlineCompGyro.so
 vendor/lib64/mt6878/libcamalgo.Mfbllwrapper.so;SYMLINK=vendor/lib64/libcamalgo.Mfbllwrapper.so
@@ -427,7 +398,6 @@ vendor/lib64/mt6878/libispinterpreter_mtkcam.so;SYMLINK=vendor/lib64/libispinter
 vendor/lib64/mt6878/liblpnr.so;SYMLINK=vendor/lib64/liblpnr.so
 vendor/lib64/mt6878/libmfllcore.so;SYMLINK=vendor/lib64/libmfllcore.so
 vendor/lib64/mt6878/libmgr3a.adapt.so;SYMLINK=vendor/lib64/libmgr3a.adapt.so
-vendor/lib64/mt6878/libmorpho_RawDeepDenoise.so;SYMLINK=vendor/lib64/libmorpho_RawDeepDenoise.so
 vendor/lib64/mt6878/libmtkcam.atmseventmgr.so;SYMLINK=vendor/lib64/libmtkcam.atmseventmgr.so
 vendor/lib64/mt6878/libmtkcam.debugwrapper.so;SYMLINK=vendor/lib64/libmtkcam.debugwrapper.so
 vendor/lib64/mt6878/libmtkcam.eventcallback.so;SYMLINK=vendor/lib64/libmtkcam.eventcallback.so
@@ -554,23 +524,8 @@ vendor/lib64/mt6878/libmtkcam_zsl_customselector.so;SYMLINK=vendor/lib64/libmtkc
 vendor/lib64/mt6878/libmtkcm_ipc_dummy.so;SYMLINK=vendor/lib64/libmtkcm_ipc_dummy.so
 vendor/lib64/mt6878/libmtkltm.so;SYMLINK=vendor/lib64/libmtkltm.so
 vendor/lib64/mt6878/libpda_usdriver.so;SYMLINK=vendor/lib64/libpda_usdriver.so
-vendor/lib64/mt6878/libvega_common.so;SYMLINK=vendor/lib64/libvega_common.so
-vendor/lib64/mt6878/libwa_opticalzoomfactor.so;SYMLINK=vendor/lib64/libwa_opticalzoomfactor.so
-vendor/lib64/mt6878/libwa_sat.so;SYMLINK=vendor/lib64/libwa_sat.so
 vendor/lib64/mt6878/mtk000_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/mtk000_mipi_raw_IdxMgr.so
 vendor/lib64/mt6878/mtk000_mipi_raw_tuning.so;SYMLINK=vendor/lib64/mtk000_mipi_raw_tuning.so
-vendor/lib64/mt6878/ov50d40_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/ov50d40_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/ov50d40_mipi_raw_tuning.so;SYMLINK=vendor/lib64/ov50d40_mipi_raw_tuning.so
-vendor/lib64/mt6878/ov50d40ofilm_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/ov50d40ofilm_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/ov50d40ofilm_mipi_raw_tuning.so;SYMLINK=vendor/lib64/ov50d40ofilm_mipi_raw_tuning.so
-vendor/lib64/mt6878/s5kgn9sp_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/s5kgn9sp_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/s5kgn9sp_mipi_raw_tuning.so;SYMLINK=vendor/lib64/s5kgn9sp_mipi_raw_tuning.so
-vendor/lib64/mt6878/s5kgn9spofxian_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/s5kgn9spofxian_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/s5kgn9spofxian_mipi_raw_tuning.so;SYMLINK=vendor/lib64/s5kgn9spofxian_mipi_raw_tuning.so
-vendor/lib64/mt6878/sc202cs_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/sc202cs_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/sc202cs_mipi_raw_tuning.so;SYMLINK=vendor/lib64/sc202cs_mipi_raw_tuning.so
-vendor/lib64/mt6878/sc202cssj_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/sc202cssj_mipi_raw_IdxMgr.so
-vendor/lib64/mt6878/sc202cssj_mipi_raw_tuning.so;SYMLINK=vendor/lib64/sc202cssj_mipi_raw_tuning.so
 vendor/lib64/lib3a.ae.pipe.so
 vendor/lib64/lib3a.custom.shading.flow.so
 vendor/lib64/libBasicModule.so
@@ -581,7 +536,6 @@ vendor/lib64/libaaa_aaautil.so
 vendor/lib64/libaaa_afassist_V2.so
 vendor/lib64/libaaa_afassistctrl.so
 vendor/lib64/libaaa_gma.so
-vendor/lib64/libanc_supervq.so
 vendor/lib64/libcam.hal3a.custom.ae.HDRStateEvaluator.so
 vendor/lib64/libcam.zoomoverridemgr.so
 vendor/lib64/libcamalgo.WarpMapResizer.so
@@ -593,18 +547,13 @@ vendor/lib64/libcamalgo.sat.so
 vendor/lib64/libcamalgo.utility.so
 vendor/lib64/libcamalgo.vsdofUtil.so
 vendor/lib64/libcamalgo.warp.so
-vendor/lib64/libdlrmsc.so
 vendor/lib64/libfeature.hdr10.so
 vendor/lib64/libfeaturepolicy.so
 vendor/lib64/libgz_uree.so
-vendor/lib64/libhdr10plusvideo.so
 vendor/lib64/libheichal.so
 vendor/lib64/libimagebuffer_wrapper.so
-vendor/lib64/libjni_rater_api.so
 vendor/lib64/libjpeg-alpha-oal_vendor.so
 vendor/lib64/libjpeg-alpha_vendor.so
-vendor/lib64/libmpbase.so
-vendor/lib64/libmtkcam_cputrack.so
 vendor/lib64/libmtkcam_custom.utils.so
 vendor/lib64/libmtkcam_custom_feature.so
 vendor/lib64/libmtkcam_fdWarpConvert.so
@@ -615,13 +564,9 @@ vendor/lib64/libmtkcam_hal_custom_state.so
 vendor/lib64/libmtkcam_hal_custom_utils.so
 vendor/lib64/libmtkcam_perfctrl_wrapper.so
 vendor/lib64/libn3d_tuning.so
-vendor/lib64/libportrait_repair_apu.so
 vendor/lib64/libremosaic_wrapper.so
 vendor/lib64/libremosaiclib.so
-vendor/lib64/libstmobile_rater.so
 vendor/lib64/libultrahdr_mtk.so
-vendor/lib64/libwa_widelens_undistort.so
-vendor/lib64/libwa_widelens_undistort_impl.so
 vendor/lib64/vendor.mediatek.hardware.camera.aovservice-V2-ndk.so
 vendor/lib64/vendor.mediatek.hardware.camera.atms-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.camera.bgservice-V1-ndk.so
@@ -632,32 +577,7 @@ vendor/lib64/vendor.mediatek.hardware.camera.postproc@1.0.so
 vendor/lib64/vendor.mediatek.hardware.camera.security@1.0.so
 
 # Camera configs
-vendor/etc/camera/anc/sat_mecp.bin
-vendor/etc/camera/anc_yuv_svq/supervq_model
-vendor/etc/camera/anc_yuv_svq/svq_cache
-vendor/etc/camera/remosaic/GN9_HC_DL_4921603794670873694.bin
-vendor/etc/camera/Vega_Align_occlusion_106_13.17.12_fp16_arm64.model
-vendor/etc/camera/Vega_Align_occlusion_106_13.17.79_fp16_arm64.model
-vendor/etc/camera/Vega_Detect_CommonFace_Gray_4.13.2_fp16_arm64.model
-vendor/etc/camera/Vega_Detect_CommonFace_Gray_keep_fix_1.3.0_fp16_arm64.model
-vendor/etc/camera/Vega_Track_FaceRect20cls_1.5.0_fp16_arm64.model
-vendor/etc/camera/Vega_Track_FaceRect20cls_2.2.0_fp16_arm64.model
-vendor/etc/camera/algo_policy.bin
-vendor/etc/camera/binary_cache
-vendor/etc/camera/bokeh_caldata_uw_golden.bin
-vendor/etc/camera/config.json
-vendor/etc/camera/dualcam_cali_golden_T_W_1.bin
-vendor/etc/camera/dualcam_cali_golden_W_UW_1.bin
-vendor/etc/camera/ldc_cap_cache
-vendor/etc/camera/ldc_cap_model
-vendor/etc/camera/ldc_cap_policy
-vendor/etc/camera/morpho_raw_deep_denoise_model.bin
-vendor/etc/camera/morpho_raw_deep_denoise_tuning_params.xml
-vendor/etc/camera/param.bin
-vendor/etc/camera/vidhance.lic
-vendor/etc/camera/vidhance_calibration
 vendor/etc/default_pd_calibration.bin
-vendor/lib64/mt6878/libmorpho_video_stabilizer.so:vendor/lib64/libmorpho_video_stabilizer.so
 
 # Camera firmware
 vendor/firmware/lib3a.ccu
@@ -679,41 +599,7 @@ vendor/bin/crossbuild/DataSet/SQLiteModule/db/pipeline/mt6878/ParameterDB_pipeli
 vendor/bin/crossbuild/DataSet/SQLiteModule/db/tone/mt6878/ParameterDB_tone.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tone/ParameterDB_tone.db;MAKE_COPY_RULE_ONLY
 vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/default_sensor/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/default_sensor/ISP_mapping.db;MAKE_COPY_RULE_ONLY
 vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/default_sensor/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/default_sensor/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc02m1_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc02m1_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc02m1_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc02m1_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc08a8_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc08a8_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc08a8_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc08a8_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc08a8syx_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc08a8syx_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc08a8syx_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc08a8syx_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc08a8xl_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc08a8xl_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc08a8xl_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc08a8xl_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3c2_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3c2_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3c2_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3c2_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3c_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3c_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3c_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3c_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3cofilm_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3cofilm_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3cofilm_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3cofilm_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3ctxd_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3ctxd_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3ctxd_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3ctxd_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3cxl_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3cxl_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3cxl_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/gc16b3cxl_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/imx882_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/imx882_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/imx882_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/imx882_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/imx882txd_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/imx882txd_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/imx882txd_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/imx882txd_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
 vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/mt6878/ISP_info.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/ISP_info.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/ov50d40_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/ov50d40_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/ov50d40_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/ov50d40_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/ov50d40ofilm_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/ov50d40ofilm_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/ov50d40ofilm_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/ov50d40ofilm_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/s5kgn9sp_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/s5kgn9sp_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/s5kgn9sp_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/s5kgn9sp_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/s5kgn9spofxian_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/s5kgn9spofxian_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/s5kgn9spofxian_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/s5kgn9spofxian_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/sc202cs_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/sc202cs_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/sc202cs_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/sc202cs_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/sc202cssj_mipi_raw/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/sc202cssj_mipi_raw/ISP_mapping.db;MAKE_COPY_RULE_ONLY
-vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/sc202cssj_mipi_raw/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB/sc202cssj_mipi_raw/ISP_param.db;MAKE_COPY_RULE_ONLY
 vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/default_sensor/mt6878/ISP_mapping.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/default_sensor/ISP_mapping.db;MAKE_COPY_RULE_ONLY
 vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/default_sensor/mt6878/ISP_param.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/default_sensor/ISP_param.db;MAKE_COPY_RULE_ONLY
 vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/mt6878/ISP_info.db;SYMLINK=vendor/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/ISP_info.db;MAKE_COPY_RULE_ONLY
@@ -722,23 +608,12 @@ vendor/bin/crossbuild/DataSet/SQLiteModule/db/port_select.db;MAKE_COPY_RULE_ONLY
 # Display
 vendor/etc/displayconfig/display_id_4627039422300187648.xml
 vendor/etc/init/init.touch.rc
-vendor/firmware/FT3683G_Conf_MultipleTest_BOE.ini
-vendor/firmware/FT3683G_Conf_MultipleTest_VXN.ini
-vendor/firmware/ft3683g_boe.bin
-vendor/firmware/ft3683g_vxn.bin
-vendor/firmware/valhall-1691526.wa
 
 # DRM (Widevine)
 vendor/apex/com.google.android.widevine.nonupdatable.apex
 vendor/lib64/libTEECommon.so
-vendor/lib64/liboemcrypto.so
-vendor/lib64/liburee_meta_drmkeyinstall.so
 
 # Fingerprint
-vendor/bin/hw/vendor.nothing.hardware.biometrics.fingerprint-service
-vendor/etc/init/vendor.noth.fingerprint.goodix.config.rc
-vendor/etc/init/vendor.nothing.hardware.biometrics.fingerprint-service.rc
-vendor/etc/vintf/manifest/vendor.nothing.hardware.biometrics.fingerprint-service.xml
 vendor/lib64/hw/fingerprint.default.so
 vendor/lib64/libgf_hal.so
 vendor/lib64/libvendor.goodix.hardware.biometrics.fingerprint.so
@@ -794,7 +669,6 @@ vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Claro_Peru.xml
 vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_DoCoMo.xml
 vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Entel_Peru.xml
 vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_KDDI.xml
-vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_RAKUTEN.xml
 vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_Rakuten.xml
 vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_SK_Telecom.xml
 vendor/etc/gnss/carrier/agps_profiles_conf2_carrier_SoftBank.xml
@@ -850,8 +724,6 @@ vendor/lib64/libgpud.so
 vendor/lib64/libgralloc_extra.so
 vendor/lib64/libgralloc_metadata.so
 vendor/lib64/libgralloctypes_mtk.so
-vendor/lib64/libion_mtk.so
-vendor/lib64/libion_ulit.so
 vendor/lib64/libsilkybrightnesscore.so
 vendor/lib64/vendor.mediatek.hardware.composer_ext-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.composer_ext@1.0.so
@@ -865,7 +737,6 @@ vendor/lib64/vendor.mediatek.hardware.videotelephony-V1-ndk.so;MODULE_SUFFIX=-ve
 # IMS (system)
 system_ext/bin/vtservice
 system_ext/etc/init/init.vtservice.rc
-system_ext/etc/sysconfig/com.mediatek.ims.config.xml
 system_ext/framework/mediatek-ims-base.jar;BOOT_JAR
 system_ext/framework/mediatek-ims-extension-plugin.jar
 system_ext/framework/mediatek-telephony-base.jar;BOOT_JAR
@@ -885,14 +756,8 @@ system_ext/lib64/libvt_avsync.so
 system_ext/lib64/vendor.mediatek.hardware.videotelephony-V1-ndk.so
 system_ext/lib64/vendor.mediatek.hardware.videotelephony@1.0.so
 system_ext/priv-app/ImsService/ImsService.apk
-system_ext/priv-app/MtkGbaService/MtkGbaService.apk
-system_ext/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk
 
 # HotwordEnrollment
-product/priv-app/HotwordEnrollmentOKGoogleHEXAGON/HotwordEnrollmentOKGoogleHEXAGON.apk
-product/priv-app/HotwordEnrollmentXGoogleHEXAGON/HotwordEnrollmentXGoogleHEXAGON.apk
-system_ext/etc/permissions/com.android.hotwordenrollment.common.util.xml
-system_ext/framework/com.android.hotwordenrollment.common.util.jar
 
 # Kernel
 vendor/bin/init.insmod.sh
@@ -957,7 +822,6 @@ vendor/etc/vintf/manifest/manifest_apuware_utils_aidl.xml
 vendor/etc/nhw
 vendor/etc/nnapi_powerhal.json
 vendor/lib64/mt6878/libneuralnetworks_sl_driver_mtk_prebuilt.so;SYMLINK=vendor/lib64/libneuralnetworks_sl_driver_mtk_prebuilt.so
-vendor/lib64/mt6878/libneuron_adapter_mc.so;SYMLINK=vendor/lib64/libneuron_adapter_mc.so
 vendor/lib64/mt6878/libneuron_adapter_mgvi.so;SYMLINK=vendor/lib64/libneuron_adapter_mgvi.so
 vendor/lib64/mt6878/libneuron_runtime.7.so;SYMLINK=vendor/lib64/libneuron_runtime.7.so
 vendor/lib64/mt6878/libneuron_runtime.so;SYMLINK=vendor/lib64/libneuron_runtime.so
@@ -981,28 +845,15 @@ vendor/lib64/vendor.mediatek.hardware.neuropilot.agent@1.1.so
 vendor/lib64/vendor.mediatek.hardware.neuropilot.agent@1.2.so
 
 # NFC
-vendor/bin/hw/android.hardware.nfc-service-tms
-vendor/etc/init/nfc-service-tms.rc
-vendor/lib64/7816-3-T1.so
-vendor/lib64/nfc_nci.thn31nfc.tms.so
-vendor/lib64/tms-cos-dl-common.so
-vendor/lib64/tms-cos-dl-ree.so
-vendor/lib64/tms-utils.so
-vendor/lib64/vendor.tms.tmsnfc_aidl-V1-ndk.so
 
 # NFC (configs)
 vendor/etc/libnfc-nci.conf:vendor/etc/libnfc-nci.conf
-vendor/etc/libnfc-tms.conf:vendor/etc/libnfc-tms.conf
-vendor/etc/libnfc-tms_RF.conf:vendor/etc/libnfc-tms_RF.conf
-vendor/etc/libnfc-tms_RF_EC2.conf:vendor/etc/libnfc-tms_RF_EC2.conf
-vendor/etc/libnfc-tms_RF_GB1.conf:vendor/etc/libnfc-tms_RF_GB1.conf
-vendor/etc/libese-tms.conf:vendor/etc/libese-tms.conf
-vendor/etc/SEC_THN31_FW_VTP.txt.bin:vendor/etc/SEC_THN31_FW_VTP.txt.bin
 
 # NTF
-vendor/bin/ntf-service
-vendor/etc/init/init.ntf.rc
-vendor/lib64/libntf.so
+
+# NTFeature
+
+# NT performance
 
 # NVRAM
 vendor/bin/hw/vendor.mediatek.hardware.nvram-service
@@ -1028,9 +879,6 @@ vendor/etc/panel-csot-nt37705-cmd-cli_pq.xml
 vendor/etc/panel-nt37705-1056-1068-dphy-cmd_pq.xml
 vendor/etc/panel-truly-td4330-cmd_pq.xml
 vendor/etc/pq_flag.xml
-vendor/etc/rm69220,boe_pq.xml
-vendor/etc/rm69220,vxn_pq.xml
-vendor/etc/samsung,s6e8fc3x02_pq.xml
 vendor/lib64/hw/mt6878/vendor.mediatek.hardware.pq_aidl-impl.so;SYMLINK=vendor/lib64/hw/vendor.mediatek.hardware.pq_aidl-impl.so
 vendor/lib64/mt6878/libmml.so;SYMLINK=vendor/lib64/libmml.so
 vendor/lib64/mt6878/libmmlpqImpl.so;SYMLINK=vendor/lib64/libmmlpqImpl.so
@@ -1077,14 +925,12 @@ vendor/lib64/libifcutils_mtk.so
 vendor/lib64/libmipc.so
 vendor/lib64/libmnetlink_v104.so
 vendor/lib64/libmtk-ril.so
-vendor/lib64/libmtk-rilop.so
 vendor/lib64/libmtkconfig.so
 vendor/lib64/libmtkconfigutils.so
 vendor/lib64/libmtkcutils.so
 vendor/lib64/libmtkhardware_legacy.so
 vendor/lib64/libmtkisp_metadata_v3.so
 vendor/lib64/libmtkmipc-ril.so
-vendor/lib64/libmtkmipc-rilop.so
 vendor/lib64/libmtknetcap.so
 vendor/lib64/libmtknetutils.so
 vendor/lib64/libmtkproperty.so
@@ -1134,18 +980,13 @@ vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek
 vendor/etc/init/android.hardware.secure_element@1.2-service-mediatek.rc
 
 # Sensors
-vendor/bin/hw/vendor.noth.hardware.sensor.sensor_extension-service
 vendor/etc/init/hw/init.sensor_2_0.rc
-vendor/etc/init/vendor.noth.hardware.sensor.sensor_extension-service.rc
-vendor/etc/vintf/manifest/vendor.noth.hardware.sensor.sensor_extension-service.xml
 vendor/firmware/remoteproc_scp
 vendor/lib64/hw/sensors.mediatek.V2.0.so;SYMLINK=vendor/lib64/hw/sensors.mt6878.so
 vendor/lib64/libhfmanager.so
 vendor/lib64/libhfmanagerwrapper.so
 vendor/lib64/libhwm.so
 vendor/lib64/libksensor.so
-vendor/lib64/libsensor_extension.so
-vendor/lib64/vendor.noth.hardware.sensor.sensor_extension-V1-ndk.so
 
 # Thermal
 vendor/bin/thermal_core
@@ -1162,15 +1003,10 @@ vendor/etc/thermal/thermal_policy_00.conf
 vendor/etc/thermal/thermal_policy_01.conf
 vendor/etc/thermal/thermal_policy_02.conf
 vendor/etc/thermal/thermal_policy_03.conf
-vendor/etc/thermal/thermal_policy_04.conf
 vendor/etc/thermal/thermal_policy_08.conf
 vendor/etc/thermal/thermal_policy_09.conf
 vendor/etc/thermal/thermal_policy_10.conf
-vendor/etc/thermal/thermal_policy_11.conf
 vendor/etc/thermal/thermal_policy_12.conf
-vendor/etc/thermal/thermal_policy_13.conf
-vendor/etc/thermal/thermal_policy_14.conf
-vendor/etc/thermal/thermal_policy_15.conf
 
 # Tether Offload
 vendor/bin/hw/tetheroffloadservice
@@ -1202,7 +1038,6 @@ vendor/app/mcRegistry/031c0000000000000000000000000000.drbin
 vendor/app/mcRegistry/031c0000000000000000000000000000.tlbin
 vendor/app/mcRegistry/05060000000000000000000000000000.tabin
 vendor/app/mcRegistry/05070000000000000000000000000000.drbin
-vendor/app/mcRegistry/05070000000000000000000000000000.tlbin
 vendor/app/mcRegistry/05120000000000000000000000000001.drbin
 vendor/app/mcRegistry/05120000000000000000000000000001.tlbin
 vendor/app/mcRegistry/06090000000000000000000000000000.drbin
@@ -1234,11 +1069,8 @@ vendor/lib64/vendor.trustonic.tee@1.0.so
 vendor/lib64/vendor.trustonic.tee@1.1.so
 
 # Vibrator (Richtap)
-vendor/etc/aac_richtap.config
-vendor/lib64/libaacvibrator.so
 
 # Vibrator
-vendor/firmware/haptic_config.bin
 
 # WiFi
 vendor/etc/init/init.wlan_drv.rc
@@ -1251,7 +1083,92 @@ vendor/lib64/vendor.mediatek.hardware.netdagent-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.netdagent@1.0.so
 
 # WiFi (Firmware)
-vendor/firmware/txpowerctrl.cfg
 vendor/firmware/wifi.cfg
 vendor/lib64/libwifi-hal.so:vendor/lib64/libwifi-hal-mtk.so;FIX_SONAME
 
+
+# NT Camera (ported from Galaga nt-cam-test, verify against stock dump)
+vendor/lib64/libapusys.so
+vendor/lib64/libneuron_graph_delegate.mtk.so
+vendor/lib64/libneuron_platform.so
+vendor/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
+vendor/lib64/libvpu.so
+vendor/lib64/libvpu5.so
+
+# Volla Phone Plinius Plus (ansuz) specific blobs (Stock Volla OS 16)
+vendor/lib64/mt6878/gc02m1macro_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/gc02m1macro_mipi_raw_IdxMgr.so
+vendor/lib64/mt6878/gc02m1macro_mipi_raw_tuning.so;SYMLINK=vendor/lib64/gc02m1macro_mipi_raw_tuning.so
+vendor/lib64/mt6878/gc08a3_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/gc08a3_mipi_raw_IdxMgr.so
+vendor/lib64/mt6878/gc08a3_mipi_raw_tuning.so;SYMLINK=vendor/lib64/gc08a3_mipi_raw_tuning.so
+vendor/lib64/mt6878/gc32e1sub_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/gc32e1sub_mipi_raw_IdxMgr.so
+vendor/lib64/mt6878/gc32e1sub_mipi_raw_tuning.so;SYMLINK=vendor/lib64/gc32e1sub_mipi_raw_tuning.so
+vendor/lib64/mt6878/ov64b40_mipi_raw_IdxMgr.so;SYMLINK=vendor/lib64/ov64b40_mipi_raw_IdxMgr.so
+vendor/lib64/mt6878/ov64b40_mipi_raw_tuning.so;SYMLINK=vendor/lib64/ov64b40_mipi_raw_tuning.so
+vendor/bin/hw/android.hardware.nfc-service-st
+vendor/lib64/nfc_nci.st21nfc.st.so
+vendor/etc/libnfc-hal-st.conf
+vendor/etc/init/nfc-service-st.rc
+vendor/etc/vintf/manifest/nfc-service-st.xml
+vendor/bin/hw/vendor.pri.hardware.biometrics.fingerprint-service-v3
+vendor/etc/init/vendor.pri.hardware.biometrics.fingerprint-service-v3.rc
+vendor/etc/vintf/manifest/vendor.pri.hardware.biometrics.fingerprint-service-v3.xml
+vendor/lib64/sensors.GS6.so
+vendor/bin/hw/android.hardware.lights-service.mediatek
+vendor/etc/vintf/manifest/lights-mtk-default.xml
+vendor/bin/hw/android.hardware.vibrator-service.mediatek
+vendor/etc/vintf/manifest/vibrator-mtk-default.xml
+vendor/firmware/AudioParamVersionInfo.txt
+vendor/firmware/aw87xxx_acf.bin
+vendor/firmware/fm_cust.cfg
+vendor/firmware/haptic_ram.bin
+vendor/firmware/haptic_rtp.bin
+vendor/firmware/haptic_rtp_auto_sin.bin
+vendor/firmware/haptic_rtp_lighthouse.bin
+vendor/firmware/haptic_rtp_osc_24K_5s.bin
+vendor/firmware/haptic_rtp_silk.bin
+vendor/firmware/mt6627_fm_v1_coeff.bin
+vendor/firmware/mt6627_fm_v1_patch.bin
+vendor/firmware/mt6630_fm_v1_coeff.bin
+vendor/firmware/mt6630_fm_v1_patch.bin
+vendor/firmware/mt6630_fm_v2_coeff.bin
+vendor/firmware/mt6630_fm_v2_coeff_tx.bin
+vendor/firmware/mt6630_fm_v2_patch.bin
+vendor/firmware/mt6630_fm_v2_patch_tx.bin
+vendor/firmware/mt6631_fm_v1_coeff.bin
+vendor/firmware/mt6631_fm_v1_patch.bin
+vendor/firmware/mt6632_fm_v1_coeff.bin
+vendor/firmware/mt6632_fm_v1_patch.bin
+vendor/firmware/mt6635_fm_v1_coeff.bin
+vendor/firmware/mt6635_fm_v1_patch.bin
+vendor/firmware/soc7_0_ram_bt_1_1_hdr.bin
+vendor/firmware/soc7_0_ram_bt_1a_1_hdr.bin
+vendor/firmware/soc7_0_ram_bt_1b_1_hdr.bin
+vendor/firmware/soc7_0_ram_mcu_1_1_hdr.bin
+vendor/firmware/soc7_0_ram_mcu_1a_1_hdr.bin
+vendor/firmware/soc7_0_ram_mcu_1b_1_hdr.bin
+vendor/firmware/soc_fm_v1_coeff.bin
+vendor/firmware/soc_fm_v1_patch.bin
+vendor/firmware/st54l_fw.bin
+vendor/firmware/tiktap_config.txt
+vendor/firmware/tiktap_params.bin
+vendor/firmware/tiktap_wave.bin
+
+# Auto-resolved dependencies of ansuz HAL binaries
+vendor/lib64/vendor.mediatek.hardware.mtklight-V1-ndk.so
+
+# Auto-resolved transitive vendor library dependencies
+vendor/lib64/libaedv.so
+vendor/lib64/libpricamera.so
+
+# Missing HAL init rc files (Stock Volla OS 16)
+vendor/etc/init/lights-mtk-default.rc
+vendor/etc/init/vibrator-mtk-default.rc
+vendor/etc/init/android.hardware.graphics.allocator-V2-service-mediatek.rc
+
+# Missing Stock Audio / SmartPA files
+vendor/etc/audio_framework_configuration.xml
+vendor/etc/smartpa_param/AW_DSP.bin
+vendor/lib64/libaudiosmartpamtk.so
+vendor/lib64/libawinicsmartpaparse.so
+vendor/lib/libawinicsmartpaparse.so
+vendor/lib64/soundfx/libaudiopreprocessing_mtk.so

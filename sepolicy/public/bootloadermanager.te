@@ -1,0 +1,6 @@
+type bootloadermanager, domain, coredomain, mlstrustedsubject;
+type bootloadermanager_exec, system_file_type, exec_type, file_type;
+type bootloadermanager_service, service_manager_type;
+type abm_file, file_type, data_file_type, core_data_file_type, mlstrustedobject;
+type abm_block_device, dev_type;
+

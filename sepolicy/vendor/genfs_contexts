@@ -1,6 +1,8 @@
 # Battery
 genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/11280000.i2c:mt6375@34:chg/power_supply          u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/11280000.i2c:mt6375@34:mtk-gauge/power_supply    u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/charger/cmd_charge_disable                                                      u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/charger/user_fast_charge_enabled                                                u:object_r:sysfs_batteryinfo:s0
 
 # Charger
 genfscon proc /charger    u:object_r:vendor_proc_charger:s0
@@ -10,6 +12,11 @@ genfscon sysfs /devices/platform/extcon-usb    u:object_r:sysfs_extcon:s0
 
 # fp_status
 genfscon sysfs /panel_feature/fp_status    u:object_r:sysfs_panel_feature:s0
+genfscon sysfs /devices/platform/soc/1401a000.dsi0/hbm    u:object_r:sysfs_panel_feature:s0
+genfscon sysfs /devices/platform/common_node/hbmstate     u:object_r:sysfs_panel_feature:s0
+
+# ALS under-display color correction
+genfscon sysfs /kernel/pix_manager                        u:object_r:sysfs_pix_manager:s0
 
 # FOD
 genfscon sysfs /devices/platform/soc/11013000.spi3/spi_master/spi3/spi3.0        u:object_r:sysfs_fts_fod_mode:s0
@@ -50,11 +57,22 @@ genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/11280000.i2c:mt63
 genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/11280000.i2c:mt6375@34:tcpc/wakeup                                u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11280000.i2c/i2c-5/5-0034/wakeup                                                            u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11c20000.i2c/i2c-0/0-0028/wakeup                                                            u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11c20000.i2c/i2c-0/0-0055/power_supply/ext-bat/wakeup                                       u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11c22000.i2c/i2c-2/2-0010/wakeup                                                            u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11c23000.i2c/i2c-4/4-0010/wakeup                                                            u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11c24000.i2c/i2c-9/9-0036/wakeup                                                            u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11d71000.i2c/i2c-11/11-0065/power_supply/sgm-cp-standalone/wakeup43                         u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11d71000.i2c/i2c-11/11-0065/power_supply/sgm-cp-standalone/wakeup44                         u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11e00000.i2c/i2c-3/3-002b/power_supply/wpc/wakeup                                           u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11e00000.i2c/i2c-3/3-002b/wakeup                                                            u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11e01000.i2c/i2c-6/6-0035/wakeup                                                            u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11e01000.i2c/i2c-6/6-0058/wakeup                                                            u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11e01000.i2c/i2c-6/6-005b/wakeup                                                            u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11e01000.i2c/i2c-6/6-0065/power_supply/upm6722-standalone/wakeup                            u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11e01000.i2c/i2c-6/6-0065/wakeup                                                            u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11e02000.i2c/i2c-7/7-0010/wakeup                                                            u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11e02000.i2c/i2c-7/7-0031/wakeup                                                            u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11e03000.i2c/i2c-8/8-0010/wakeup                                                            u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11e03000.i2c/i2c-8/8-002d/wakeup                                                            u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/1cc04000.spmi/spmi-0/0-04/wakeup                                                            u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/1cc04000.spmi/spmi-0/0-05/wakeup                                                            u:object_r:sysfs_wakeup:s0
@@ -64,3 +82,17 @@ genfscon sysfs /devices/platform/soc/1cc04000.spmi/spmi-0/0-09/mt6685-rtc/wakeup
 genfscon sysfs /devices/platform/soc/1f000000.mmlsys-config/wakeup                                                               u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/trusty/wakeup                                                                                   u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/virtual/power_supply/mtk-gauge/wakeup                                                                    u:object_r:sysfs_wakeup:s0
+
+# /sys/block is a plain directory: label it for enumeration. Its entries are
+# symlinks to the disks' real paths, which the MediaTek vendor policy already
+# labels sysfs_devices_block (and its init scripts write), so those are left as is.
+
+#
+# The platform device is not named after its device tree node. The
+# "breathing_lights" node carries "reg = <0x0>" while the root node declares
+# "#address-cells = <2>", so of_device_make_bus_id() reads eight bytes out of
+# the four-byte reg property and the second half lands on the OF_DT_PROP token
+# (0x3) of the property that follows it, yielding "3.breathing_lights". A rule
+# for the bare node name never matches, which leaves the node labelled sysfs and
+# system_app without write access. The device name is re-checkable with:
+#   ls /sys/devices/platform/ | grep breathing
